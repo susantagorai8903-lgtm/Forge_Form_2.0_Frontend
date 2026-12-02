@@ -5,6 +5,20 @@ import { adminRequest, errorMessage } from "@/lib/admin-client";
 
 type ResourceKey = "programs" | "trainers" | "testimonials" | "blog" | "locations" | "notifications";
 type Mode = "create" | "update" | "delete";
+type CloudinarySignature = {
+  cloud_name: string;
+  api_key: string;
+  timestamp: number;
+  folder: string;
+  signature: string;
+};
+
+const imageFieldByResource: Partial<Record<ResourceKey, string>> = {
+  programs: "image_url",
+  trainers: "profile_image",
+  testimonials: "customer_image",
+  blog: "featured_image",
+};
 
 const resourceInfo: Record<ResourceKey, { label: string; list?: string; writable?: string; deletable?: boolean; body: Record<string, unknown> }> = {
   programs: {
@@ -57,6 +71,7 @@ export function ContentManager() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
 
   const info = resourceInfo[resource];
   const canList = Boolean(info.list);
@@ -129,6 +144,60 @@ export function ContentManager() {
     }
   }
 
+  async function uploadImage(file: File) {
+    const imageField = imageFieldByResource[resource];
+    if (!imageField || uploading) return;
+
+    let payload: unknown;
+    try {
+      payload = JSON.parse(body);
+    } catch {
+      setError("Enter a valid JSON request body before uploading an image.");
+      return;
+    }
+    if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+      setError("The request body must be a JSON object before uploading an image.");
+      return;
+    }
+
+    setUploading(true);
+    setError("");
+    setMessage("");
+    try {
+      const signature = await adminRequest<CloudinarySignature>("admin/media/cloudinary-signature", {
+        method: "POST",
+        body: JSON.stringify({}),
+      });
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("api_key", signature.api_key);
+      formData.append("timestamp", String(signature.timestamp));
+      formData.append("folder", signature.folder);
+      formData.append("signature", signature.signature);
+
+      const response = await fetch(
+        `https://api.cloudinary.com/v1_1/${encodeURIComponent(signature.cloud_name)}/image/upload`,
+        { method: "POST", body: formData },
+      );
+      const result: unknown = await response.json();
+      if (!response.ok || !result || typeof result !== "object" || !("secure_url" in result) || typeof result.secure_url !== "string") {
+        const detail = result && typeof result === "object" && "error" in result
+          && result.error && typeof result.error === "object" && "message" in result.error
+          && typeof result.error.message === "string"
+          ? result.error.message
+          : "Cloudinary did not return a secure image URL.";
+        throw new Error(detail);
+      }
+
+      setBody(JSON.stringify({ ...payload, [imageField]: result.secure_url }, null, 2));
+      setMessage(`Image uploaded and added to ${imageField}.`);
+    } catch (uploadError) {
+      setError(uploadError instanceof Error ? uploadError.message : errorMessage(uploadError));
+    } finally {
+      setUploading(false);
+    }
+  }
+
   return (
     <section className="page-shell">
       <p className="eyebrow">Administration</p>
@@ -137,7 +206,7 @@ export function ContentManager() {
       <div className="resource-layout">
         <nav className="resource-list" aria-label="Content resources">
           {(Object.keys(resourceInfo) as ResourceKey[]).map((key) => (
-            <button type="button" className={resource === key ? "active" : ""} key={key} onClick={() => setResource(key)}>{resourceInfo[key].label}</button>
+          <button type="button" className={resource === key ? "active" : ""} key={key} onClick={() => setResource(key)} disabled={uploading}>{resourceInfo[key].label}</button>
           ))}
         </nav>
         <div>
@@ -145,7 +214,12 @@ export function ContentManager() {
             <h2>{info.label}</h2>
             {modes.length > 0 && <label className="field">Operation<select value={mode} onChange={(event) => setMode(event.target.value as Mode)}>{modes.map((item) => <option value={item} key={item}>{item}</option>)}</select></label>}
             {(mode === "update" || mode === "delete") && <label className="field">Record ID<input value={recordId} onChange={(event) => setRecordId(event.target.value)} placeholder="UUID from the record list or creation response" /></label>}
-            {mode !== "delete" && canWrite && <label className="field">Request body (JSON)<textarea value={body} onChange={(event) => setBody(event.target.value)} spellCheck={false} /></label>}
+            {mode !== "delete" && canWrite && <label className="field">Request body (JSON)<textarea value={body} onChange={(event) => setBody(event.target.value)} spellCheck={false} disabled={uploading} /></label>}
+            {mode !== "delete" && imageFieldByResource[resource] && <label className="field">Upload Image to Cloudinary<input type="file" accept="image/*" disabled={uploading || saving} onChange={(event) => {
+              const file = event.currentTarget.files?.[0];
+              event.currentTarget.value = "";
+              if (file) void uploadImage(file);
+            }} />{uploading ? "Uploading image…" : "The uploaded URL will be added to the JSON request body."}</label>}
             {!canWrite && <p className="message">This backend resource is read-only in the current API.</p>}
             {canWrite && <p className="muted">The API validates every operation. Use only the backend request fields for this resource. Changes are applied immediately.</p>}
             {error && <p className="message error" role="alert">{error}</p>}

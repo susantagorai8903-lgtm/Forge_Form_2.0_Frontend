@@ -5,6 +5,20 @@ import { useState } from "react";
 
 import type { CSSProperties } from "react";
 
+function addCloudinaryDefaults(url: URL): string {
+  const segments = url.pathname.split("/");
+  const uploadIndex = segments.findIndex((segment, index) => segment === "upload" && segments[index - 1] === "image");
+  if (uploadIndex === -1) return url.href;
+
+  const transformPattern = /^(?:f|q|w|h|c|g|ar|dpr|e|fl|a|bo|br|cs|d|l|o|t|u|x|y|z)_[^/]+(?:,.*)?$/i;
+  const followingSegments = segments.slice(uploadIndex + 1, uploadIndex + 3);
+  if (!followingSegments.some((segment) => transformPattern.test(segment))) {
+    segments.splice(uploadIndex + 1, 0, "f_auto,q_auto");
+    url.pathname = segments.join("/");
+  }
+  return url.href;
+}
+
 type Props = {
   src: string | null | undefined;
   alt: string;
@@ -26,8 +40,14 @@ export function ContentImage({
   if (!src || failed) return null;
 
   if (src.startsWith("/") && !src.startsWith("//")) {
+    let localSrc = src;
+    try {
+      localSrc = decodeURIComponent(src);
+    } catch {
+      return null;
+    }
     return <Image
-      src={src}
+      src={localSrc}
       alt={alt}
       fill
       priority={priority}
@@ -45,10 +65,11 @@ export function ContentImage({
     return null;
   }
   if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+  const imageSrc = url.hostname === "res.cloudinary.com" ? addCloudinaryDefaults(url) : url.href;
 
   return (
     <Image
-      src={url.href}
+      src={imageSrc}
       alt={alt}
       fill
       priority={priority}

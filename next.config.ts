@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
   transpilePackages: ["@forge-form/shared"],
   images: {
     formats: ["image/avif", "image/webp"],
+    remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com" }],
   },
   async rewrites() {
     const bookingOrigin = getZoneOrigin("BOOKING_ZONE_ORIGIN");

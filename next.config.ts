@@ -17,6 +17,7 @@ function getZoneOrigin(variable: string): string | undefined {
 }
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   outputFileTracingRoot: process.cwd(),
   transpilePackages: ["@forge-form/shared"],
   images: {

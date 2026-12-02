@@ -20,7 +20,8 @@ export class ApiError extends Error {
 }
 
 function getApiOrigin(): string {
-  const configuredUrl = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
+  const internalUrl = typeof window === "undefined" ? process.env.API_INTERNAL_URL?.trim() : undefined;
+  const configuredUrl = internalUrl || process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
   if (!configuredUrl) {
     throw new ApiError("Online submission is not configured yet. Please call or email the studio.", 503);
   }

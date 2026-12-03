@@ -32,7 +32,7 @@ export default async function BlogPage() {
 
   return (
     <>
-      <PageHero eyebrow="Notes for a life in motion" title="The journal." description="Ideas and practical starting points for strength, mobility, nutrition, and a more considered approach to wellness." image="/images/h10.jpeg" imageAlt="Group fitness training with people moving together" action={false} />
+      <PageHero eyebrow="Notes for a life in motion" title="The journal." description="Ideas and practical starting points for strength, mobility, nutrition, and a more considered approach to wellness." image="https://res.cloudinary.com/jdemi462/image/upload/v1796240549/h10.jpg" imageAlt="Group fitness training with people moving together" action={false} />
       <section className="content-section section-light">
         <div className="shell">
           <div className="content-section__intro"><p className="eyebrow">From the journal</p><h2 className="page-section-title">A little more perspective.</h2><p>Articles are informational and not medical advice.</p></div>

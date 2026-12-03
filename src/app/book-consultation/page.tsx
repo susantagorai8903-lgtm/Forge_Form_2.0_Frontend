@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function BookingPage() {
   return (
     <>
-      <PageHero eyebrow="Start with a conversation" title="Your first step." description="Tell us what you’re looking for and request a time to connect. We’ll follow up to confirm the details." image="/images/fitness assesment.jpg" imageAlt="A coach reviewing a fitness assessment with a client" action={false} />
+      <PageHero eyebrow="Start with a conversation" title="Your first step." description="Tell us what you’re looking for and request a time to connect. We’ll follow up to confirm the details." image="https://res.cloudinary.com/jdemi462/image/upload/v1796240531/fitness_assesment.jpg" imageAlt="A coach reviewing a fitness assessment with a client" action={false} />
       <section className="content-section section-light">
         <div className="shell">
           <BookingWizard />

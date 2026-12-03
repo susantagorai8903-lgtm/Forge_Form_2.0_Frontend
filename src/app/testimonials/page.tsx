@@ -16,7 +16,7 @@ export default async function TestimonialsPage() {
   const { items: testimonials, error } = await loadContent(getTestimonials());
   return (
     <>
-      <PageHero eyebrow="Stories in progress" title="Every journey is personal." description="Training is personal—and progress looks different for everyone. Read stories shared by our clients." image="/images/t4.jpeg" imageAlt="Group fitness training in a community setting" />
+      <PageHero eyebrow="Stories in progress" title="Every journey is personal." description="Training is personal—and progress looks different for everyone. Read stories shared by our clients." image="https://res.cloudinary.com/jdemi462/image/upload/v1796240695/t4.jpg" imageAlt="Group fitness training in a community setting" />
       <section className="content-section section-light">
         <div className="shell">
           <div className="content-section__intro"><p className="eyebrow">Client stories</p><h2 className="page-section-title">Stories of progress.</h2></div>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/shared/PageHero";
 import { SectionHeading } from "@/components/shared/SectionHeading";
@@ -9,6 +8,7 @@ import { Reveal } from "@/components/shared/Reveal";
 import { Button } from "@/components/shared/Button";
 import { getTrainers, loadContent } from "@/services/content.service";
 import { ContentNotice } from "@/components/shared/ContentNotice";
+import { ContentImage } from "@/components/shared/ContentImage";
 
 export const metadata: Metadata = {
   title: "About",
@@ -22,10 +22,10 @@ export default async function AboutPage() {
   const trainers = trainerResult.items;
   return (
     <>
-      <PageHero eyebrow="A stronger way forward" title="Built around you." description="Get to know our personal approach to strength, movement, and everyday wellness." image="/images/h6.jpeg" imageAlt="A team of trainers and members together" imagePosition="center 20%" />
+      <PageHero eyebrow="A stronger way forward" title="Built around you." description="Get to know our personal approach to strength, movement, and everyday wellness." image="https://res.cloudinary.com/jdemi462/image/upload/v1796240533/h6.jpg" imageAlt="A team of trainers and members together" imagePosition="center 20%" />
       <section className="content-section section-light">
         <div className="shell split-story">
-          <Reveal className="split-story__image"><Image src="/images/a2.jpg" alt="Members encouraging one another during a workout" fill sizes="(max-width: 800px) 90vw, 45vw" className="cover-image" /></Reveal>
+          <Reveal className="split-story__image"><ContentImage src="https://res.cloudinary.com/jdemi462/image/upload/v1796240515/a2.jpg" alt="Members encouraging one another during a workout" sizes="(max-width: 800px) 90vw, 45vw" className="cover-image" /></Reveal>
           <Reveal className="split-story__copy" delay={0.1}>
             <p className="eyebrow">Our story</p>
             <h2>Strength is a starting point.</h2>
@@ -43,7 +43,7 @@ export default async function AboutPage() {
             <p className="manifesto__text">We make space for the whole picture: where you’re beginning, what you’re working toward, and how training can support the life you want to lead.</p>
           </div>
           <div className="manifesto__image">
-            <Image src="/images/h8.jpeg" alt="A coach helping a member during a strength training session" fill sizes="(max-width: 800px) 90vw, 45vw" className="cover-image" />
+            <ContentImage src="https://res.cloudinary.com/jdemi462/image/upload/v1796240535/h8.jpg" alt="A coach helping a member during a strength training session" sizes="(max-width: 800px) 90vw, 45vw" className="cover-image" />
           </div>
         </div>
       </section>

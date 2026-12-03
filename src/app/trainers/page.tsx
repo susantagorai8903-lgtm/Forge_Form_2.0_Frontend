@@ -25,7 +25,7 @@ export default async function TrainersPage() {
 
   return (
     <>
-      <PageHero eyebrow="Your people, your pace" title="Meet your coaches." description="Thoughtful coaching starts with listening. Learn about our coaches and connect with us about finding the right fit." image="/images/h6.jpeg" imageAlt="A trainer team gathering in the studio" imagePosition="center top" />
+      <PageHero eyebrow="Your people, your pace" title="Meet your coaches." description="Thoughtful coaching starts with listening. Learn about our coaches and connect with us about finding the right fit." image="https://res.cloudinary.com/jdemi462/image/upload/v1796240533/h6.jpg" imageAlt="A trainer team gathering in the studio" imagePosition="center top" />
       <section className="content-section section-light">
         <div className="shell">
           <div className="content-section__intro"><p className="eyebrow">Meet the team</p><h2 className="page-section-title">Meet the coaches.</h2></div>

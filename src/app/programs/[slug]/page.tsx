@@ -33,7 +33,7 @@ export default async function ProgramDetailPage({ params }: { params: Promise<{ 
 
   return (
     <>
-      <PageHero eyebrow={program.eyebrow} title={program.title} description={program.summary} image={program.image || "/images/h5.jpeg"} imageAlt={program.alt} />
+      <PageHero eyebrow={program.eyebrow} title={program.title} description={program.summary} image={program.image || "https://res.cloudinary.com/jdemi462/image/upload/v1796240532/h5.jpg"} imageAlt={program.alt} />
       <section className="content-section section-light">
         <div className="shell program-detail__split">
           <div className="program-detail__image"><ContentImage src={program.image} alt={program.alt} sizes="(max-width: 800px) 90vw, 52vw" /></div>

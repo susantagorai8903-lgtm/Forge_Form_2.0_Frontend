@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, MapPin, MoveRight } from "lucide-react";
 import { getLocations, getPrograms, getTestimonials, getTrainers, loadContent } from "@/services/content.service";
@@ -30,7 +29,7 @@ export default async function HomePage() {
   return (
     <>
       <section className="home-hero">
-        <Image src="/images/a3.jpg" alt="The Forge & Form community training together" fill priority sizes="100vw" className="cover-image home-hero__photo" />
+        <ContentImage src="https://res.cloudinary.com/jdemi462/image/upload/v1796240514/a3.jpg" alt="The Forge & Form community training together" priority sizes="100vw" className="cover-image home-hero__photo" />
         <div className="home-hero__scrim" />
         <div className="home-hero__content shell">
           {/* <p className="eyebrow eyebrow--lime"><span className="status-dot" /> Personal training · Portland, Oregon</p> */}
@@ -51,7 +50,7 @@ export default async function HomePage() {
         <div className="shell intro-section__grid">
           <Reveal className="intro-section__visual">
             <div className="intro-section__image">
-              <Image src="/images/b2.jpeg" alt="A calm, intentional movement practice" fill sizes="(max-width: 800px) 90vw, 42vw" className="cover-image" />
+              <ContentImage src="https://res.cloudinary.com/jdemi462/image/upload/v1796240521/b2.jpg" alt="A calm, intentional movement practice" sizes="(max-width: 800px) 90vw, 42vw" className="cover-image" />
             </div>
             <span className="image-label">01 / MOVEMENT WITH INTENTION</span>
           </Reveal>

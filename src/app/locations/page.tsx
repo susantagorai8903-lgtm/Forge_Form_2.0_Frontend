@@ -17,7 +17,7 @@ export default async function LocationsPage() {
   const locations = locationResult.items;
   return (
     <>
-      <PageHero eyebrow="Your training studio" title="Room to move." description="A welcoming place to build strength, practice movement, and make a little space for yourself." image="/images/h7.jpeg" imageAlt="Interior view of a fitness training studio" action={false} />
+      <PageHero eyebrow="Your training studio" title="Room to move." description="A welcoming place to build strength, practice movement, and make a little space for yourself." image="https://res.cloudinary.com/jdemi462/image/upload/v1796240533/h7.jpg" imageAlt="Interior view of a fitness training studio" action={false} />
       <section className="content-section section-light">
         <div className="shell">
           <div className="content-section__intro"><p className="eyebrow">Find Forge & Form</p><h2 className="section-heading"><span>Come as you are.</span></h2><p>Reach out before your first visit and we’ll help you plan a good place to begin.</p></div>
